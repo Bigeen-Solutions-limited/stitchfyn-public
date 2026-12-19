@@ -1907,3 +1907,5 @@ section[id], .callout[id] { scroll-margin-top: 84px; }
 .plan-btn { text-align: center; width: 100%; }
 .plan-notify { display: block; text-align: center; margin-top: 14px; font-weight: 600; color: var(--color-primary); text-decoration: underline; text-underline-offset: 3px; }
 .plan-note { text-align: center; color: var(--color-muted); margin-top: 32px; }
+/* Pro and Max have short lists: keep their cards compact instead of stretching to Starter's height */
+@media (min-width: 900px) { .plan-grid { align-items: start; } }
