@@ -1,18 +1,27 @@
 // Cloudflare Workers static-assets config for www.stitchfyn.com.
-// There is no Worker script: Cloudflare serves the files in this folder as they are.
+// Cloudflare serves the files in this folder as they are. The Worker script only counts
+// button clicks, at /api/click.
 // "name" must match the Workers project, or Workers Builds refuses to deploy.
 {
   "name": "stitchfyn-public",
   "compatibility_date": "2026-11-01",
+  "main": "worker/index.mjs",
   "assets": {
     "directory": "./",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/click"],
     // Serves /guide for guide.html and redirects /guide.html to /guide, which the
     // canonical URLs and sitemap rely on.
     "html_handling": "auto-trailing-slash",
     // Missing paths get 404.html with a 404 status.
     "not_found_handling": "404-page"
   },
+  // Click counts. Cloudflare creates the dataset on the first click and keeps about 90 days.
+  "analytics_engine_datasets": [{ "binding": "CLICKS", "dataset": "stitchfyn_clicks" }],
   // Workers Builds deploys non-production branches with `wrangler preview`, which
-  // refuses to run without this block. Empty means previews use the settings above.
-  "previews": {}
+  // refuses to run without this block. Previews do not inherit
+  // bindings, and their clicks go to a separate dataset so testing never inflates the real counts.
+  "previews": {
+    "analytics_engine_datasets": [{ "binding": "CLICKS", "dataset": "stitchfyn_clicks_preview" }]
+  }
 }

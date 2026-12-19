@@ -9,5 +9,7 @@ wrangler.jsonc
 README.md
 partials
 scripts
+worker
+test
 .wrangler
 vercel.json

@@ -72,7 +72,20 @@ Running it twice changes nothing. To add a page, add it to `PAGES` at the top of
 The site used to be one long page. `main.js` sends old section links on the home page (`/#how`, `/#platform`, `/#proof`, `/#faq`, `/#founding`, `/#verify`) to the new pages. `/#pattern` stays on the home page. The server never sees the part after `#`, so this has to happen in the browser. `_redirects` (Cloudflare Pages) covers old path-style aliases such as `/apply`..
 .
 
+## Click counting
 
-## Click tracking
+Every Get started and WhatsApp button, the Pro and Max "Tell me when it's ready" links and "Send StitchFYN to my tailor" carry a `data-track` name (for example `signup-hero`, `whatsapp-bar`). On a click, `main.js` sends that name and the page to `/api/click`, and `worker/index.mjs` stores them in Cloudflare Analytics Engine. No cookies, and nothing about the visitor is stored. Cloudflare keeps the counts for about 90 days.
 
-Buttons that matter for leads carry `data-track` (for example `signup-hero`, `whatsapp-bar`, `plan-starter`, `notify-pro`, `notify-max`, `share-customer`). Cloudflare Web Analytics counts page views only, so nothing reads these yet; they are there for whichever click counter is chosen.
+A count means the button was pressed. It does not mean the person sent the WhatsApp message or finished signing up.
+
+To read the counts, create a Cloudflare API token with only the **Account Analytics: Read** permission, then in PowerShell:
+
+```powershell
+$env:CLOUDFLARE_ACCOUNT_ID = "<account id>"
+$env:CLOUDFLARE_API_TOKEN = "<token>"
+node scripts/click-report.mjs 7
+```
+
+The number is how many days to include. Never commit the token.
+
+A new button needs a `data-track` name starting with `signup-`, `whatsapp-`, `plan-`, `notify-` or `share-`; the Worker refuses anything else. `npm test` checks the Worker and that no Get started or WhatsApp button is missing its name. Clicks on preview deployments go to a separate dataset, `stitchfyn_clicks_preview`. The plain `python -m http.server` preview has no Worker, so clicks there fail quietly; use `npx wrangler dev` to run the counter locally.
