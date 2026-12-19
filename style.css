@@ -1787,3 +1787,124 @@ section[id], .callout[id] { scroll-margin-top: 84px; }
 .feature h3 { color: var(--color-amber-light); font-size: 1.02rem; margin-bottom: 8px; }
 .founding-list h2 { color: var(--color-amber); font-size: 1.05rem; margin-bottom: 18px; }
 .callout h2 { color: var(--color-primary); font-size: 1.4rem; margin-bottom: 16px; }
+
+/* ==========================================================
+   Website revamp, 18 Dec 2026: workshop assistant, Get started
+   plus WhatsApp, and the Pricing page.
+   ========================================================== */
+
+/* WhatsApp button: WhatsApp green, used beside Get started */
+.btn-whatsapp {
+  background: #1f7a4d;
+  color: var(--color-white);
+  box-shadow: 0 4px 14px rgba(31, 122, 77, 0.28);
+}
+.btn-whatsapp:hover { background: #26915c; }
+.btn-whatsapp:focus-visible,
+.btn-amber:focus-visible { outline: 3px solid var(--color-gold-mid); outline-offset: 3px; }
+
+/* Two buttons side by side, stacked on small phones */
+.cta-pair { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+@media (max-width: 480px) {
+  .cta-pair .btn { width: 100%; white-space: normal; }
+}
+
+/* Disabled plan button ("Coming soon") */
+.btn-disabled {
+  background: #e4e4df;
+  color: #5b6170;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* Phone bar now holds two buttons */
+@media (max-width: 768px) {
+  .apply-bar { display: flex; gap: 10px; }
+}
+.apply-bar .apply-bar-btn { flex: 1 1 0; font-size: 0.92rem; padding: 12px 10px; }
+
+/* Menu WhatsApp link */
+.nav-overlay-wa { font-size: 1.1rem; color: var(--color-amber-light); }
+
+/* Footer contact line */
+.footer-contact { font-size: 0.88rem; margin-bottom: 14px; color: rgba(255,255,255,0.75); }
+.footer-contact a,
+.footer-copy a { color: var(--color-amber-light); text-decoration: underline; text-underline-offset: 2px; }
+
+/* Intro and "more" lines under a section title */
+.section-intro { text-align: center; color: var(--color-muted); max-width: 640px; margin: -28px auto 40px; }
+.section-more { text-align: center; margin-top: 32px; font-weight: 600; }
+.section-more a { color: var(--color-primary); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Before and after */
+.compare { display: grid; gap: 20px; max-width: 860px; margin: 0 auto; }
+@media (min-width: 768px) { .compare { grid-template-columns: 1fr 1fr; gap: 24px; } }
+.compare-col { background: var(--color-white); border-radius: 16px; padding: 28px; }
+.compare-col h3 { color: var(--color-muted); font-size: 1.1rem; margin-bottom: 14px; }
+.compare-col li { padding: 8px 0; border-bottom: 1px solid #ecebe6; color: var(--color-text); }
+.compare-col li:last-child { border-bottom: 0; }
+.compare-after { border-top: 3px solid var(--color-amber); }
+.compare-after h3 { color: var(--color-primary); }
+
+/* Six steps, in the order a tailor works */
+.workflow-section { background: var(--color-white); }
+.workflow { display: grid; gap: 20px; list-style: none; padding: 0; margin: 0; }
+@media (min-width: 768px) { .workflow { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1040px) { .workflow { grid-template-columns: repeat(3, 1fr); } }
+.workflow-step { position: relative; background: var(--color-bg); border-radius: 16px; padding: 28px 28px 28px 76px; }
+.workflow-num {
+  position: absolute; left: 24px; top: 26px;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--color-primary); color: var(--color-amber-light);
+  font-family: var(--font-heading); font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.workflow-step h3 { color: var(--color-primary); font-size: 1.12rem; margin-bottom: 8px; }
+.workflow-step p { font-size: 0.97rem; color: var(--color-text); }
+.workflow-step a { color: var(--color-primary); text-decoration: underline; text-underline-offset: 2px; }
+.workflow-step-key { border: 2px solid var(--color-amber); }
+
+/* Product screens */
+.screens-section { background: var(--color-bg); }
+.screens-grid { display: grid; gap: 24px; align-items: start; }
+@media (min-width: 900px) { .screens-grid { grid-template-columns: 1.4fr 1fr 0.7fr; } }
+.screen { margin: 0; }
+.screen img { width: 100%; height: auto; border-radius: 12px; box-shadow: 0 8px 28px rgba(26,35,64,0.12); background: var(--color-white); }
+.screen-phone img { max-width: 300px; margin: 0 auto; display: block; max-height: 560px; object-fit: cover; object-position: top; }
+.screen figcaption { font-size: 0.9rem; color: var(--color-muted); margin-top: 12px; text-align: center; }
+
+/* "Example" label on the stories */
+.persona-tag {
+  display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--color-gold-small); background: #f6ecd3; border-radius: 999px; padding: 3px 10px; margin-bottom: 10px;
+}
+
+/* For customers */
+.customer-section { background: var(--color-primary); color: var(--color-white); }
+.customer-body { text-align: center; color: rgba(255,255,255,0.85); font-size: 1.05rem; max-width: 640px; margin: 0 auto; }
+.customer-section .section-cta { margin-top: 36px; }
+
+/* Proof, near the end of the home page */
+.proof-body { text-align: center; font-size: 1.05rem; max-width: 640px; margin: 0 auto; }
+
+/* Pricing */
+.pricing-section { background: var(--color-bg); }
+/* Pro and Max have short lists: keep their cards compact instead of stretching to Starter's height */
+.plan-grid { display: grid; gap: 24px; align-items: start; }
+@media (min-width: 900px) { .plan-grid { grid-template-columns: repeat(3, 1fr); } }
+.plan {
+  display: flex; flex-direction: column;
+  background: var(--color-white); border-radius: 18px; padding: 32px 28px;
+  border: 1px solid #e6e5df;
+}
+.plan-open { border: 2px solid var(--color-amber); box-shadow: 0 10px 30px rgba(22,61,40,0.1); }
+.plan-name { color: var(--color-primary); font-size: 1.6rem; margin-bottom: 4px; }
+.plan-for { color: var(--color-text); font-weight: 600; margin-bottom: 10px; }
+.plan-status { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-gold-small); margin-bottom: 18px; }
+.plan-soon .plan-status { color: var(--color-muted); }
+.plan-list { list-style: none; padding: 0; margin: 0 0 28px; flex: 1; }
+.plan-list li { padding: 8px 0 8px 26px; position: relative; border-bottom: 1px solid #f0efea; font-size: 0.97rem; }
+.plan-list li::before { content: "\2713"; position: absolute; left: 0; color: var(--color-gold-mid); font-weight: 700; }
+.plan-btn { text-align: center; width: 100%; }
+.plan-notify { display: block; text-align: center; margin-top: 14px; font-weight: 600; color: var(--color-primary); text-decoration: underline; text-underline-offset: 3px; }
+.plan-note { text-align: center; color: var(--color-muted); margin-top: 32px; }

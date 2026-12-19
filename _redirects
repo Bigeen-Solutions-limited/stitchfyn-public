@@ -1,9 +1,13 @@
 # Cloudflare Pages redirects (https://developers.cloudflare.com/pages/configuration/redirects/).
 # Old one-page section links such as /#how are handled in main.js instead:
 # the part after # never reaches the server.
-/apply           /early-adopters  301
-/founding        /early-adopters  301
-/early-adopter   /early-adopters  301
+/apply           /pricing         301
+/founding        /pricing         301
+/early-adopter   /pricing         301
+/early-adopters  /pricing         301
+/early-adopters.html /pricing     301
+/get-started     /pricing         301
+/plans           /pricing         301
 /how             /how-it-works    301
 /platform        /features        301
 /proof           /features        301
