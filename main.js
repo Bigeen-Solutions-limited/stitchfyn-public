@@ -24,6 +24,23 @@ const WHATSAPP_MESSAGE = "Hi StitchFYN, I'm a tailor in [city]. I want to get st
   document.head.appendChild(beacon);
 })();
 
+/* ---------- Click counting ---------- */
+// Sends the button name and the page to worker/index.mjs. No cookie, nothing about
+// the visitor. sendBeacon still goes through when the click leaves the page.
+(function () {
+  if (!navigator.sendBeacon) return;
+  function countClick(e) {
+    // auxclick also covers the right button; only the middle one opens the link
+    if (e.type === 'auxclick' && e.button !== 1) return;
+    const link = e.target.closest('[data-track]');
+    if (!link) return;
+    const page = location.pathname.replace(/\.html$/, '').replace(/^\/index$/, '/');
+    navigator.sendBeacon('/api/click', JSON.stringify({ button: link.getAttribute('data-track'), page: page }));
+  }
+  document.addEventListener('click', countClick);
+  document.addEventListener('auxclick', countClick);
+})();
+
 /* ---------- Old one-page links ---------- */
 // The site used to be one long page. Old section links on the home page
 // (/#how, /#faq, ...) go to the page that now holds that content. The part
