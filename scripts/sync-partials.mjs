@@ -28,7 +28,6 @@ const check = process.argv.includes("--check");
 
 // Every page that carries the shared markup.
 //   current:  the href marked aria-current="page" (null on home and privacy)
-//   applyBar: false where the page already ends with its own Apply button
 //   solidNav: true where the page has no green hero under the nav
 const PAGES = {
   "index.html": { current: null },
@@ -71,9 +70,6 @@ const end = (name) => `<!-- ${name}:end -->`;
 
 function blockFor(name, opts) {
   let body = partials[name];
-  if (name === "apply-bar" && opts.applyBar === false) {
-    body = "<!-- No Apply bar here: this page ends with its own Apply button. -->";
-  }
   if (name === "header" && opts.solidNav) {
     body = body.replace('<nav class="nav" id="nav"', '<nav class="nav is-scrolled" id="nav" data-nav-solid');
   }
