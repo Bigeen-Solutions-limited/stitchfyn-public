@@ -1603,7 +1603,7 @@ section[id], .callout[id] { scroll-margin-top: 84px; }
 .hero-photo {
   position: absolute;
   inset: 0;
-  background: url("assets/photos/hero-tailor.webp") no-repeat 78% center / cover;
+  background: url("assets/photos/hero-tailor-phone.webp") no-repeat 10% top / cover;
   pointer-events: none;
 }
 
@@ -1617,6 +1617,24 @@ section[id], .callout[id] { scroll-margin-top: 84px; }
 /* Photo on the right so the headline never crosses the subject's face */
 .hero-home .hero-photo { left: 40%; }
 .hero-home .hero-pattern { display: none; }
+
+/* This photo has a pale wall behind the menu, so the top is darkened to keep the white links readable */
+@media (min-width: 901px) {
+  .hero-home .hero-photo::after {
+    left: -1px; /* covers the hairline of photo that shows at the edge on some widths */
+    background:
+      linear-gradient(180deg, rgba(22,61,40,0.82) 0, rgba(22,61,40,0.7) 80px, rgba(22,61,40,0) 200px),
+      linear-gradient(90deg, rgba(22,61,40,1) 0%, rgba(22,61,40,0.6) 28%, rgba(22,61,40,0.15) 70%, rgba(22,61,40,0.1) 100%);
+  }
+}
+/* Narrower screens: the headline runs further over the photo, so the green reaches further too */
+@media (min-width: 901px) and (max-width: 1240px) {
+  .hero-home .hero-photo::after {
+    background:
+      linear-gradient(180deg, rgba(22,61,40,0.82) 0, rgba(22,61,40,0.7) 80px, rgba(22,61,40,0) 200px),
+      linear-gradient(90deg, rgba(22,61,40,1) 0%, rgba(22,61,40,0.85) 48%, rgba(22,61,40,0.15) 85%, rgba(22,61,40,0.1) 100%);
+  }
+}
 
 .hero-home { justify-content: flex-start; text-align: left; }
 
@@ -1636,7 +1654,7 @@ section[id], .callout[id] { scroll-margin-top: 84px; }
   .hero-home { text-align: center; padding-left: 0; padding-right: 0; }
   .hero-home .hero-content > * { margin-left: auto; margin-right: auto; }
   .hero-home .hero-actions { justify-content: center; }
-  .hero-home .hero-photo { left: 0; background-position: 70% top; }
+  .hero-home .hero-photo { left: 0; background-position: 42% top; }
   .hero-photo::after { background: linear-gradient(180deg, rgba(22,61,40,0.8) 0%, rgba(22,61,40,0.88) 45%, rgba(22,61,40,0.97) 100%); }
 }
 
