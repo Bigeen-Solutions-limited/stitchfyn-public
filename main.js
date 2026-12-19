@@ -7,6 +7,12 @@ const APP_URL = 'https://app.stitchfyn.com';
 // token from the Cloudflare dashboard to turn it on; while it is empty nothing
 // loads. Leave it empty if automatic setup is on for the Pages project instead.
 const CF_ANALYTICS_TOKEN = '';
+// The StitchFYN WhatsApp line, 0907 233 2153, in international form (no + or spaces),
+// and the message a tailor's chat opens with. scripts/sync-partials.mjs builds the
+// header, footer and phone bar chat links from these, so run it after changing them.
+// Links written in page bodies use the same number: search for wa.me to find them.
+const WHATSAPP_NUMBER = '2349072332153';
+const WHATSAPP_MESSAGE = "Hi StitchFYN, I'm a tailor in [city]. I want to get started.";
 
 /* ---------- Cloudflare Web Analytics ---------- */
 (function () {
@@ -31,7 +37,7 @@ const CF_ANALYTICS_TOKEN = '';
     '#proof': '/features#proof',
     '#verify': '/verify',
     '#faq': '/faq',
-    '#founding': '/early-adopters#founding'
+    '#founding': '/pricing'
   };
   const target = moved[location.hash];
   if (target) location.replace(target);
@@ -167,33 +173,5 @@ $(function () {
   document.querySelectorAll('.stat-number[data-target]').forEach(function (el) {
     statObserver.observe(el);
   });
-
-  /* ---------- Sticky mobile CTA bar ---------- */
-  const stickyCta = document.getElementById('stickyCta');
-  let heroVisible = true;
-  let foundingVisible = false;
-
-  function updateStickyCta() {
-    stickyCta.hidden = false;
-    if (!heroVisible && !foundingVisible) {
-      stickyCta.classList.add('is-shown');
-    } else {
-      stickyCta.classList.remove('is-shown');
-    }
-  }
-
-  const stickyObserver = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.target.classList.contains('hero')) heroVisible = entry.isIntersecting;
-      if (entry.target.id === 'founding') foundingVisible = entry.isIntersecting;
-    });
-    updateStickyCta();
-  }, { threshold: 0.05 });
-
-  // Only the landing page has the sticky bar, hero and form; other pages share this script
-  if (stickyCta && document.querySelector('.hero') && document.getElementById('founding')) {
-    stickyObserver.observe(document.querySelector('.hero'));
-    stickyObserver.observe(document.getElementById('founding'));
-  }
 
 });
