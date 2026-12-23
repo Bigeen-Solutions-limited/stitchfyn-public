@@ -1926,3 +1926,28 @@ section[id], .callout[id] { scroll-margin-top: 84px; }
 .plan-btn { text-align: center; width: 100%; }
 .plan-notify { display: block; text-align: center; margin-top: 14px; font-weight: 600; color: var(--color-primary); text-decoration: underline; text-underline-offset: 3px; }
 .plan-note { text-align: center; color: var(--color-muted); margin-top: 32px; }
+
+/* ---------- WhatsApp links: icon only, named by aria-label ---------- */
+.wa-icon { display: block; fill: currentColor; }
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  padding: 0;
+  align-self: center;
+  width: 60px;
+  height: 60px;
+}
+@media (max-width: 480px) {
+  .hero-actions .btn-icon,
+  .cta-pair .btn-icon,
+  .guide-end-actions .btn-icon { width: 60px; }
+  .hero-actions:has(.btn-icon),
+  .cta-pair:has(.btn-icon) { flex-wrap: nowrap; }
+  .guide-end-actions .btn-amber { flex: 1 1 0; width: auto; }
+}
+.apply-bar .apply-bar-btn.btn-icon { flex: none; width: 56px; height: 48px; padding: 0; }
+.nav-overlay-wa { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; }
+.footer-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.footer-wa { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: -10px; }
