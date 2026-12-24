@@ -1951,3 +1951,10 @@ section[id], .callout[id] { scroll-margin-top: 84px; }
 .nav-overlay-wa { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; }
 .footer-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
 .footer-wa { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: -10px; }
+
+/* Footer social icons. They open the Bigeen Solutions accounts, so the name sits beside them. */
+.footer-social { display: flex; flex-wrap: wrap; align-items: center; margin: 0 0 14px -12px; font-size: 0.88rem; color: rgba(255,255,255,0.75); }
+.footer-social a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--color-amber-light); }
+.footer-social a:hover { color: var(--color-white); }
+.footer-social a:focus-visible { outline: 2px solid var(--color-amber-light); outline-offset: -4px; border-radius: 8px; }
+.footer-social span { margin-left: 8px; }
